@@ -1,0 +1,336 @@
+[
+  {
+    "id": "asset-class",
+    "term": "Asset Class",
+    "category": "Basics",
+    "simple_definition": "A group of investments that behave similarly — stocks, bonds, crypto, foreign currency, metals.",
+    "why_it_matters": "Different asset classes react differently to news. When stocks fall, gold often rises. Spreading across classes is the simplest way to soften bad years.",
+    "worked_example": "Your portfolio holds {{user.assetClassCount}} asset classes — that's {{user.totalValueTry}} split between BIST stocks, NASDAQ stocks, crypto, FX, and metals.",
+    "related_terms": ["asset-allocation", "diversification", "portfolio"]
+  },
+  {
+    "id": "asset-allocation",
+    "term": "Asset Allocation",
+    "abbreviation": "AA",
+    "category": "Basics",
+    "simple_definition": "How you split your money between asset classes — say 60% stocks, 30% crypto, 10% gold.",
+    "why_it_matters": "Your allocation drives most of your long-term return. Pick what feels right for your appetite for risk; rebalance when it drifts.",
+    "worked_example": "Today your mix is roughly: BIST {{user.alloc.bist}}, NASDAQ {{user.alloc.nasdaq}}, Crypto {{user.alloc.crypto}}, FX {{user.alloc.fx}}, Metals {{user.alloc.metals}}.",
+    "related_terms": ["asset-class", "diversification", "drift"]
+  },
+  {
+    "id": "diversification",
+    "term": "Diversification",
+    "category": "Risk",
+    "simple_definition": "Owning many different things so one bad pick doesn't sink you.",
+    "why_it_matters": "If half your money is in one stock and that stock crashes 50%, you lose 25% of everything. Spread across many holdings and one crash barely registers.",
+    "worked_example": "You hold {{user.holdingsCount}} positions. Your largest single holding is {{user.largestHolding.ticker}} at {{user.largestHolding.pctOfTotal}} of total — see Concentration Risk.",
+    "related_terms": ["concentration-risk", "asset-allocation", "correlation"]
+  },
+  {
+    "id": "position",
+    "term": "Position",
+    "category": "Basics",
+    "simple_definition": "Everything you hold of one specific asset — e.g., your 32 shares of AAPL.",
+    "why_it_matters": "Each position has its own cost basis, profit, loss, and price chart. Finance computes them from your transactions.",
+    "worked_example": "You have {{user.holdingsCount}} open positions across all asset classes.",
+    "related_terms": ["cost-basis", "quantity", "portfolio"]
+  },
+  {
+    "id": "portfolio",
+    "term": "Portfolio",
+    "category": "Basics",
+    "simple_definition": "Everything you own, treated as one collection.",
+    "why_it_matters": "Looking at one position tells you about that position. Looking at the portfolio tells you whether your overall mix is doing what you wanted.",
+    "worked_example": "Your portfolio is worth {{user.totalValueTry}} today, across {{user.holdingsCount}} positions.",
+    "related_terms": ["position", "asset-allocation", "diversification"]
+  },
+  {
+    "id": "ticker",
+    "term": "Ticker / Symbol",
+    "category": "Basics",
+    "simple_definition": "A short code that uniquely identifies an asset on an exchange — AAPL, THYAO, BTC.",
+    "why_it_matters": "Always check the exchange. THYAO on BIST is not the same as a similarly named stock elsewhere.",
+    "worked_example": "Your largest position is identified by ticker {{user.largestHolding.ticker}} on {{user.largestHolding.exchange}}.",
+    "related_terms": ["position", "asset-class"]
+  },
+  {
+    "id": "cost-basis",
+    "term": "Cost Basis",
+    "category": "Tax",
+    "simple_definition": "What you originally paid for an asset, used to calculate profit or loss when you sell.",
+    "why_it_matters": "If you bought in three batches at different prices, your cost basis is the weighted average. Tax authorities care about this number.",
+    "worked_example": "For {{user.firstHolding.ticker}}, you spent {{user.firstHolding.costBasisTry}} across {{user.firstHolding.txCount}} buys — average cost {{user.firstHolding.avgCostTry}} per unit.",
+    "related_terms": ["realized-pnl", "unrealized-pnl", "dividend"]
+  },
+  {
+    "id": "return",
+    "term": "Return",
+    "category": "Returns",
+    "simple_definition": "How much your money grew or shrank, expressed as a percent of what you started with.",
+    "why_it_matters": "Two numbers in Lira don't tell you much. A return percentage lets you compare a small position to a large one fairly.",
+    "worked_example": "Your portfolio's lifetime return is approximately {{user.totalReturnPct}}.",
+    "related_terms": ["total-return", "twr", "xirr"]
+  },
+  {
+    "id": "total-return",
+    "term": "Total Return",
+    "category": "Returns",
+    "simple_definition": "Price change plus dividends, plus any FX moves for foreign holdings — the full picture.",
+    "why_it_matters": "Looking only at price hides the dividends you collected and the FX gains. Total return is the honest answer.",
+    "worked_example": "{{user.firstHolding.ticker}}: price up {{user.firstHolding.priceReturn}}, FX up {{user.firstHolding.fxReturn}}, dividends {{user.firstHolding.dividendTry}} → total return {{user.firstHolding.totalReturn}}.",
+    "related_terms": ["price-return", "fx-return", "dividend"]
+  },
+  {
+    "id": "price-return",
+    "term": "Price Return",
+    "category": "Returns",
+    "simple_definition": "How much the asset's own price moved — separate from any currency conversion.",
+    "why_it_matters": "For a Lira-based investor in NASDAQ stocks, price return alone misses half the story. Pair it with FX return.",
+    "worked_example": "AAPL price went from $129 to $138 — a price return of about +7%, regardless of what the Lira did.",
+    "related_terms": ["fx-return", "total-return"]
+  },
+  {
+    "id": "fx-return",
+    "term": "FX Return",
+    "abbreviation": "FX",
+    "category": "Returns",
+    "simple_definition": "How much you gained or lost from exchange-rate moves, separate from the asset's price.",
+    "why_it_matters": "If the Lira weakens, your dollar holdings grow in Lira terms even if their dollar price didn't move. This effect can dominate.",
+    "worked_example": "Your USD/TRY rate went from 30.5 to 32.91 over your hold period — an FX gain of about +7.9% on top of any price move.",
+    "related_terms": ["price-return", "exchange-rate", "currency-exposure"]
+  },
+  {
+    "id": "twr",
+    "term": "Time-Weighted Return",
+    "abbreviation": "TWR",
+    "category": "Returns",
+    "simple_definition": "Your return as if you'd put one Lira in at the start and never added or removed money. It measures your strategy, not your savings habit.",
+    "why_it_matters": "If you add money during a good month, your raw balance jumps — but that's because of you, not your picks. TWR strips that out.",
+    "worked_example": "You started 2026 with ₺ 800,000. You added ₺ 30,000 in March. Today: ₺ 847,329. Naive return looks like +5.92%, but TWR is +2.18% — the honest picture.",
+    "related_terms": ["xirr", "cagr", "benchmark"]
+  },
+  {
+    "id": "xirr",
+    "term": "Extended Internal Rate of Return",
+    "abbreviation": "XIRR",
+    "category": "Returns",
+    "simple_definition": "Your annualized return, accounting for the dates of each deposit and withdrawal — the money-weighted answer.",
+    "why_it_matters": "TWR ignores when you put money in. XIRR rewards good timing and punishes bad timing. Both are valid; they answer different questions.",
+    "worked_example": "If you put ₺ 100,000 in last March and ₺ 50,000 in October, XIRR uses those dates to compute one annual rate that fits all your cashflows.",
+    "related_terms": ["twr", "cagr"]
+  },
+  {
+    "id": "cagr",
+    "term": "Compound Annual Growth Rate",
+    "abbreviation": "CAGR",
+    "category": "Returns",
+    "simple_definition": "The single yearly rate that would have grown your starting amount into your ending amount, ignoring deposits in between.",
+    "why_it_matters": "Useful for comparing investments over different lengths of time. \"+45% over 3 years\" sounds great until you see CAGR is +13%/year.",
+    "worked_example": "₺ 100,000 → ₺ 145,000 over 3 years is a CAGR of about +13.2% per year, not +15%.",
+    "related_terms": ["twr", "return"]
+  },
+  {
+    "id": "benchmark",
+    "term": "Benchmark",
+    "category": "Returns",
+    "simple_definition": "An index you compare your returns to — for example, BIST 100 or the S&P 500.",
+    "why_it_matters": "Your stock portfolio returning +12% means very different things if BIST 100 is at +20% versus –4%.",
+    "worked_example": "If your BIST holdings returned +1.2% this month while BIST 100 returned +3.8%, you underperformed your benchmark by 2.6 points.",
+    "related_terms": ["return", "twr"]
+  },
+  {
+    "id": "realized-pnl",
+    "term": "Realized P&L",
+    "abbreviation": "P&L",
+    "category": "Tax",
+    "simple_definition": "Profit or loss you've actually locked in by selling. The tax authority sees this one.",
+    "why_it_matters": "Until you sell, your gains and losses are paper numbers. The moment you sell, they become real and may trigger tax.",
+    "worked_example": "You bought 10 AAPL at $129 and sold 4 at $138 — realized P&L = 4 × ($138 − $129) = $36, locked in.",
+    "related_terms": ["unrealized-pnl", "tax-loss-harvesting", "cost-basis"]
+  },
+  {
+    "id": "unrealized-pnl",
+    "term": "Unrealized P&L",
+    "category": "Tax",
+    "simple_definition": "Profit or loss on positions you still hold — paper gains that change with the market every day.",
+    "why_it_matters": "Most of what you see on Home is unrealized. It can vanish in a bad week. Don't spend money you haven't actually realized.",
+    "worked_example": "You hold {{user.firstHolding.ticker}} with cost basis {{user.firstHolding.costBasisTry}} and current value {{user.firstHolding.valueTry}} — unrealized P&L is {{user.firstHolding.unrealizedPnL}}.",
+    "related_terms": ["realized-pnl", "cost-basis"]
+  },
+  {
+    "id": "volatility",
+    "term": "Volatility",
+    "category": "Risk",
+    "simple_definition": "How much an asset's price jumps around. High volatility means big swings — up and down — over short periods.",
+    "why_it_matters": "Two assets can have the same long-term return but very different rides. Volatility tells you how bumpy the journey was.",
+    "worked_example": "Bitcoin's daily volatility runs 3–5×  higher than a BIST blue-chip — same chance of return, much wilder ride.",
+    "related_terms": ["drawdown", "max-drawdown", "correlation"]
+  },
+  {
+    "id": "drawdown",
+    "term": "Drawdown",
+    "category": "Risk",
+    "simple_definition": "How far a holding has fallen from its most recent peak.",
+    "why_it_matters": "A −30% drawdown isn't a permanent loss — it's a temporary dip. But you have to actually live through it without panicking.",
+    "worked_example": "If your portfolio peaked at ₺ 900,000 and is now ₺ 847,329, your current drawdown is −5.9%.",
+    "related_terms": ["max-drawdown", "volatility"]
+  },
+  {
+    "id": "max-drawdown",
+    "term": "Max Drawdown",
+    "category": "Risk",
+    "simple_definition": "The worst peak-to-trough fall an asset has had over a given window. The maximum pain endured.",
+    "why_it_matters": "If you couldn't stomach a −40% max drawdown, you probably shouldn't hold an asset that's had one — you'll panic-sell at the bottom.",
+    "worked_example": "BTC's max drawdown since 2017 has been around −83%. Could you have held through that?",
+    "related_terms": ["drawdown", "volatility"]
+  },
+  {
+    "id": "concentration-risk",
+    "term": "Concentration Risk",
+    "category": "Risk",
+    "simple_definition": "The danger of having too much money in one place — one stock, one sector, or one currency.",
+    "why_it_matters": "Big single bets pay off big when they win. They also wipe you out when they lose. Diversification is the antidote.",
+    "worked_example": "If your largest position is {{user.largestHolding.pctOfTotal}} of your portfolio, ask: am I comfortable losing that fraction of everything?",
+    "related_terms": ["diversification", "correlation"]
+  },
+  {
+    "id": "correlation",
+    "term": "Correlation",
+    "category": "Risk",
+    "simple_definition": "How much two investments move together. +1 means lockstep, 0 means unrelated, −1 means perfect opposites.",
+    "why_it_matters": "Owning ten stocks that all move together isn't really ten stocks — it's one. True diversification needs uncorrelated holdings.",
+    "worked_example": "AAPL and NVDA are both US tech — historically correlated about +0.7. Gold and US tech are closer to 0, sometimes negative.",
+    "related_terms": ["diversification", "concentration-risk"]
+  },
+  {
+    "id": "drift",
+    "term": "Drift",
+    "category": "Basics",
+    "simple_definition": "When your real allocation moves away from your target because some holdings grew faster than others.",
+    "why_it_matters": "If you target 70/30 stocks/crypto and crypto rallies, you might end up at 50/50 — riskier than you intended. Rebalancing brings it back.",
+    "worked_example": "You wanted 60% stocks, 40% other. After a strong year you're at 72/28 — a drift of 12 points away from target.",
+    "related_terms": ["asset-allocation", "diversification"]
+  },
+  {
+    "id": "tax-loss-harvesting",
+    "term": "Tax-Loss Harvesting",
+    "category": "Tax",
+    "simple_definition": "Selling a losing position to lock in the loss, which can offset taxable gains elsewhere.",
+    "why_it_matters": "A loss on paper helps no one at tax time. Realizing it (carefully — watch wash-sale rules in your jurisdiction) can lower your tax bill.",
+    "worked_example": "You have a +₺ 10,000 realized gain on AAPL. Selling a position with −₺ 8,000 unrealized loss this year reduces your taxable gain to +₺ 2,000.",
+    "related_terms": ["realized-pnl", "unrealized-pnl"]
+  },
+  {
+    "id": "dividend",
+    "term": "Dividend",
+    "category": "Tax",
+    "simple_definition": "Cash a company pays out to its shareholders, usually quarterly.",
+    "why_it_matters": "Dividends are part of total return — and often taxed differently than price gains. Finance records them as transactions so they're not invisible.",
+    "worked_example": "Your AAPL dividend of $24.60 last quarter shows up as a TRANSFER_IN transaction with side='DIVIDEND'.",
+    "related_terms": ["total-return", "realized-pnl"]
+  },
+  {
+    "id": "spot-price",
+    "term": "Spot Price",
+    "category": "Crypto",
+    "simple_definition": "The price you can buy or sell right now on an exchange. Not a future or contract price.",
+    "why_it_matters": "Crypto spot prices vary slightly between exchanges. Finance pulls one canonical spot per asset; small differences are normal.",
+    "worked_example": "BTC spot at the moment of your last sync was ₺ 1,617,400 per coin.",
+    "related_terms": ["on-chain", "exchange-rate"]
+  },
+  {
+    "id": "on-chain",
+    "term": "On-Chain",
+    "category": "Crypto",
+    "simple_definition": "Activity that lives on the blockchain itself — transfers between wallets, smart-contract calls — visible to anyone.",
+    "why_it_matters": "If you self-custody crypto, your on-chain balance is the truth. Exchange balances are IOUs from the exchange.",
+    "worked_example": "Moving 0.05 BTC from your exchange to a hardware wallet is an on-chain transaction. Finance records it as TRANSFER_OUT, then TRANSFER_IN.",
+    "related_terms": ["spot-price"]
+  },
+  {
+    "id": "exchange-rate",
+    "term": "Exchange Rate",
+    "abbreviation": "FX",
+    "category": "FX",
+    "simple_definition": "How much of one currency you need to buy one unit of another — e.g., 32.91 Lira buys one US Dollar.",
+    "why_it_matters": "For a Lira-based investor, every foreign holding's value in Lira moves with the exchange rate, even when its foreign price stands still.",
+    "worked_example": "If USD/TRY moves from 32.91 to 34.00 while AAPL stays at $138, your Lira value rises about 3.3% from FX alone.",
+    "related_terms": ["fx-return", "currency-exposure", "cross-rate"]
+  },
+  {
+    "id": "currency-exposure",
+    "term": "Currency Exposure",
+    "category": "FX",
+    "simple_definition": "How much of your portfolio's value depends on exchange-rate moves rather than asset prices themselves.",
+    "why_it_matters": "If 60% of your portfolio is dollar-denominated, your real ride tracks the dollar. That can be a feature or a bug — know which.",
+    "worked_example": "You hold {{user.fxExposureUsd}} in USD-denominated assets. A 5% Lira weakening would lift your portfolio by about {{user.fxLift5pct}}.",
+    "related_terms": ["exchange-rate", "fx-return"]
+  },
+  {
+    "id": "cross-rate",
+    "term": "Cross-rate",
+    "category": "FX",
+    "simple_definition": "The exchange rate between two currencies that aren't the local base — e.g., EUR/USD when you live in Turkey.",
+    "why_it_matters": "Cross-rates often imply a triangle: TRY/USD × USD/EUR ≈ TRY/EUR. Big mismatches are rare and usually mean stale data.",
+    "worked_example": "USD/TRY 32.91 and EUR/TRY 35.40 imply a cross-rate of EUR/USD ≈ 1.076.",
+    "related_terms": ["exchange-rate", "currency-exposure"]
+  },
+  {
+    "id": "rsi",
+    "term": "Relative Strength Index",
+    "abbreviation": "RSI",
+    "category": "Indicators",
+    "simple_definition": "A 0–100 momentum gauge. Below 30 is usually called oversold; above 70 is overbought.",
+    "why_it_matters": "RSI tells you whether the recent buying or selling pressure has gone too far in one direction. Extremes often mark short-term turning points, especially when other indicators agree.",
+    "worked_example": "If a stock prints an RSI of 24 after a sharp drop, momentum is washed out — historically that often precedes a bounce, but it's not a guarantee.",
+    "related_terms": ["macd", "momentum", "bollinger-bands"]
+  },
+  {
+    "id": "macd",
+    "term": "MACD",
+    "abbreviation": "MACD",
+    "category": "Indicators",
+    "simple_definition": "Moving Average Convergence Divergence. Subtracts a slow moving average from a fast one; the result oscillates around zero and reveals trend shifts.",
+    "why_it_matters": "When the MACD line crosses above its signal line (or above zero) momentum is turning up. The histogram — MACD minus signal — gives the earliest hint of those crossovers.",
+    "worked_example": "A MACD histogram flipping from −0.4 to +0.1 over two days is a textbook bullish-cross setup; the strength still depends on confirmation from price and volume.",
+    "related_terms": ["sma", "rsi", "momentum"]
+  },
+  {
+    "id": "sma",
+    "term": "Simple Moving Average",
+    "abbreviation": "SMA",
+    "category": "Indicators",
+    "simple_definition": "The average price over the last N days, repainted each day. SMA20 = 20-day average; SMA50 = 50-day average.",
+    "why_it_matters": "Price above its SMA20 above its SMA50 is the cleanest definition of an uptrend. The opposite stack is a downtrend. Crossovers (golden / death cross) mark trend changes.",
+    "worked_example": "If price is 142, SMA20 is 138, SMA50 is 130, the stack is bullish — each shorter-term average sits above the longer one.",
+    "related_terms": ["macd", "momentum", "bollinger-bands"]
+  },
+  {
+    "id": "bollinger-bands",
+    "term": "Bollinger Bands",
+    "category": "Indicators",
+    "simple_definition": "A 20-day moving average plus and minus two standard deviations. The bands form an envelope around price.",
+    "why_it_matters": "Touches of the upper or lower band don't mean reverse — they mean stretched. Combined with RSI or MACD they're a useful mean-reversion check.",
+    "worked_example": "Price tagging the lower band while RSI sits at 28 is a classic oversold setup; price tagging the upper band while RSI is at 78 is its overbought twin.",
+    "related_terms": ["volatility", "rsi", "sma"]
+  },
+  {
+    "id": "fifty-two-week-range",
+    "term": "52-Week Range",
+    "category": "Indicators",
+    "simple_definition": "Where today's price sits between the highest and lowest closes of the last year — usually expressed as a percentage of that band.",
+    "why_it_matters": "Buying near the 52-week low is the textbook value setup; near the high you're paying for momentum and the room above can be thin. Either context shapes how aggressively you'd act.",
+    "worked_example": "If a stock's 52-week low is 80 and high is 160, today's 120 sits at 50% of the range — squarely mid-band.",
+    "related_terms": ["bollinger-bands", "drawdown", "momentum"]
+  },
+  {
+    "id": "momentum",
+    "term": "Momentum",
+    "category": "Indicators",
+    "simple_definition": "The size of recent price moves. Strong positive momentum = the price is rising fast; negative = falling fast.",
+    "why_it_matters": "Trends persist more often than they reverse. Looking at 1-month and 3-month returns together filters out one-week noise from a real shift.",
+    "worked_example": "If a stock is up 8% over the last month and 22% over three months, the trend is intact and broad — momentum players treat that as a buy signal.",
+    "related_terms": ["macd", "rsi", "sma"]
+  }
+]

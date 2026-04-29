@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "finance",
+    "slug": "finance",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "finance",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.canberk.finance"
+    },
+    "android": {
+      "package": "com.canberk.finance",
+      "adaptiveIcon": {
+        "backgroundColor": "#f5f1eb"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

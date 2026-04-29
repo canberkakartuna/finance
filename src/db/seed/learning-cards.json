@@ -1,0 +1,44 @@
+[
+  {
+    "id": "card-rsi",
+    "title": "What an RSI of 28 actually tells you",
+    "body_md": "**RSI** rates recent buying versus recent selling on a 0–100 scale. Below 30 is called *oversold* — sellers may be exhausted. Above 70 is *overbought*. Extremes don't mean reverse, they mean *stretched* — a useful signal when other indicators agree.",
+    "related_term_id": "rsi"
+  },
+  {
+    "id": "card-macd",
+    "title": "MACD, in one minute",
+    "body_md": "**MACD** subtracts a slow moving average from a fast one. When the result crosses above its signal line — especially when it just flipped from negative to positive — momentum is turning up. The histogram visualises that gap and gives the earliest hint.",
+    "related_term_id": "macd"
+  },
+  {
+    "id": "card-ma-stack",
+    "title": "Why traders watch the MA stack",
+    "body_md": "Price above its **20-day SMA** above its **50-day SMA** is the textbook definition of an uptrend. The opposite stack is a downtrend. Crossovers between SMA20 and SMA50 mark trend changes — golden cross up, death cross down.",
+    "related_term_id": "sma"
+  },
+  {
+    "id": "card-bollinger",
+    "title": "Bollinger Bands aren't a buy/sell button",
+    "body_md": "**Bollinger Bands** wrap price in a 20-day average ± two standard deviations. Touches of the upper or lower band don't mean reverse — they mean *stretched*. Combined with RSI they're a nice mean-reversion check.",
+    "related_term_id": "bollinger-bands"
+  },
+  {
+    "id": "card-volatility",
+    "title": "Volatility = how fast it moves",
+    "body_md": "**Volatility** is the standard deviation of returns, usually annualised. A 15% number means the asset typically moves about ±15% over a year of normal weeks. High vol isn't bad — it just means size your positions accordingly.",
+    "related_term_id": "volatility"
+  },
+  {
+    "id": "card-diversified",
+    "title": "What does diversified actually mean?",
+    "body_md": "Owning many different things isn't enough. Owning ten BIST blue-chips is one bet on Turkey. True **diversification** mixes asset classes that move differently — stocks plus crypto plus gold — so one bad year doesn't sink everything.",
+    "related_term_id": "diversification"
+  },
+  {
+    "id": "card-concentration",
+    "title": "How much would one asset cost you?",
+    "body_md": "If you'd put everything into your single highest-conviction watch, a bad day for it would be a bad day for *all* your money. **Concentration risk** asks the harder question: would I be comfortable losing that fraction in a week?",
+    "related_term_id": "concentration-risk"
+  }
+]
